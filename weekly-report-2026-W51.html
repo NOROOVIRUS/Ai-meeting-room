@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주간 통합 보고서 2026-W51 (12.14–12.20) · 피클 + 아스카</title>
+<meta name="description" content="2026년 51주차(2026-12-14~12-20) 피클·아스카 통합 주간 보고서. 상단 게이지 4개, 상태 요약 바, 2단 컬럼(피클 10건 | 아스카 10건 50:50), 카드·항목·행 클릭 시 세부내역 드로어. 정적 단일 HTML·외부 요청 0.">
+<meta name="theme-color" content="#0A0B0E">
+<script>try{var t=localStorage.getItem('pickle-dashboard-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+*, *::before, *::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+:root{
+  color-scheme: dark;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, Roboto, "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --bg:#0A0B0E; --bg-elev:#0E1015; --surface:#111318; --surface-2:#161922; --surface-3:#1F2431;
+  --border:rgba(255,255,255,0.08); --border-strong:rgba(255,255,255,0.16);
+  --text:#F2F4F8; --text-2:#9AA2B1; --text-3:#6B7382;
+  --accent:#828FFF; --accent-soft:rgba(130,143,255,0.14); --accent-border:rgba(130,143,255,0.34);
+  --pickle:#3DD68C; --pickle-soft:rgba(61,214,140,0.13); --pickle-border:rgba(61,214,140,0.30);
+  --aska:#F26D6D; --aska-soft:rgba(242,109,109,0.13); --aska-border:rgba(242,109,109,0.32);
+  --gold:#F5A524; --gold-soft:rgba(245,165,36,0.13); --gold-border:rgba(245,165,36,0.30);
+  --blue:#6E9BFF; --blue-soft:rgba(110,155,255,0.13); --blue-border:rgba(110,155,255,0.30);
+  --ring-track:rgba(255,255,255,0.10);
+  --topbar-bg:rgba(10,11,14,0.90);
+  --aura:rgba(94,106,210,0.18);
+  --shadow-card:0 1px 0 rgba(255,255,255,0.035) inset, 0 10px 28px rgba(0,0,0,0.32);
+  --shadow-pop:-24px 0 60px rgba(0,0,0,0.46);
+  --overlay:rgba(2,4,10,0.58);
+  --radius-lg:14px; --radius-md:10px; --topbar-h:56px;
+}
+[data-theme="light"]{
+  color-scheme: light;
+  --bg:#FAF8F4; --bg-elev:#FFFFFF; --surface:#FFFFFF; --surface-2:#F5F0E7; --surface-3:#ECE4D6;
+  --border:#E9E1D3; --border-strong:#D8CCB8;
+  --text:#26201B; --text-2:#6B6054; --text-3:#978A78;
+  --accent:#4F5BC7; --accent-soft:rgba(79,91,199,0.10); --accent-border:rgba(79,91,199,0.30);
+  --pickle:#127A57; --pickle-soft:rgba(18,122,87,0.10); --pickle-border:rgba(18,122,87,0.28);
+  --aska:#C63F3B; --aska-soft:rgba(198,63,59,0.10); --aska-border:rgba(198,63,59,0.28);
+  --gold:#A86F0C; --gold-soft:rgba(168,111,12,0.12); --gold-border:rgba(168,111,12,0.28);
+  --blue:#2F6FE4; --blue-soft:rgba(47,111,228,0.10); --blue-border:rgba(47,111,228,0.28);
+  --ring-track:#EAE2D4;
+  --topbar-bg:rgba(250,248,244,0.92);
+  --aura:rgba(214,188,140,0.30);
+  --shadow-card:0 1px 2px rgba(70,55,30,0.05), 0 8px 22px rgba(70,55,30,0.07);
+  --shadow-pop:-24px 0 60px rgba(70,55,30,0.20);
+  --overlay:rgba(40,32,20,0.34);
+}
+html{ scroll-padding-top:calc(var(--topbar-h) + 16px); }
+html.lock, html.lock body{ overflow:hidden; }
+body{
+  margin:0; min-height:100vh;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 70% 42% at 50% -8%, var(--aura), transparent 70%);
+  background-repeat:no-repeat;
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:14px; line-height:1.55; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+button{ font:inherit; color:inherit; cursor:pointer; }
+a{ color:var(--accent); }
+:focus-visible{ outline:none; box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent); border-radius:8px; }
+.mono{ font-family:var(--font-mono); }
+.ic{ width:1em; height:1em; flex:none; display:inline-block; vertical-align:middle; }
+
+.wrap{ width:100%; max-width:1120px; margin:0 auto; padding:0 24px; }
+
+/* 상단 바 */
+.topbar{ position:sticky; top:0; z-index:50; height:var(--topbar-h); background:var(--topbar-bg);
+  -webkit-backdrop-filter:saturate(140%) blur(12px); backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--border); }
+.topbar .wrap{ height:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.brand{ display:flex; align-items:center; gap:10px; min-width:0; }
+.brand-mark{ width:30px; height:30px; border-radius:9px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(135deg,#4E8F5A,#3DD68C); color:#fff; }
+.brand-mark .ic{ width:16px; height:16px; }
+.brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+.brand-name{ font-size:13px; font-weight:700; white-space:nowrap; }
+.brand-sub{ font-size:10px; color:var(--text-3); font-family:var(--font-mono); letter-spacing:.03em; white-space:nowrap; }
+.crumb{ margin-left:6px; padding-left:14px; border-left:1px solid var(--border-strong);
+  font-size:13px; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.top-actions{ display:flex; align-items:center; gap:8px; flex:none; }
+.icon-btn{ width:36px; height:36px; display:inline-grid; place-items:center;
+  border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--text-2); }
+.icon-btn:hover{ color:var(--text); border-color:var(--border-strong); background:var(--surface-2); }
+.icon-btn .ic{ width:16px; height:16px; }
+#themeBtn .ic-moon{ display:none; }
+[data-theme="light"] #themeBtn .ic-sun{ display:none; }
+[data-theme="light"] #themeBtn .ic-moon{ display:inline-block; }
+
+/* 페이지 머리 */
+.page-head{ padding:26px 0 4px; }
+.eyebrow{ display:inline-flex; align-items:center; gap:7px; height:26px; padding:0 11px; border-radius:999px;
+  background:var(--accent-soft); border:1px solid var(--accent-border); color:var(--accent);
+  font-size:11.5px; font-weight:700; white-space:nowrap; }
+.eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; }
+.page-title-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; margin-top:10px; }
+.page-title{ margin:0; font-size:clamp(22px, 3vw, 30px); font-weight:800; letter-spacing:-0.035em; line-height:1.15; }
+.page-meta{ display:flex; align-items:center; gap:6px 14px; flex-wrap:wrap; font-size:12px; color:var(--text-2); }
+.page-meta b{ color:var(--text); font-weight:700; }
+.page-meta .mono{ font-size:11.5px; color:var(--text-3); }
+.v2-badge{ display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px; border-radius:6px;
+  background:var(--pickle-soft); border:1px solid var(--pickle-border); color:var(--pickle); font-size:10.5px; font-weight:700; white-space:nowrap; }
+
+/* 게이지 링 4개 (클릭 가능) */
+.gauges{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:14px; }
+.gauge{ --rc:var(--accent); --rc-soft:var(--accent-soft); position:relative;
+  display:flex; align-items:center; gap:12px; min-width:0;
+  padding:14px 14px 14px 14px; background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius-lg); box-shadow:var(--shadow-card); cursor:pointer;
+  transition:border-color .16s ease, background-color .16s ease; }
+.gauge:hover{ border-color:var(--border-strong); background:var(--surface-2); }
+.gauge.pickle{ --rc:var(--pickle); --rc-soft:var(--pickle-soft); }
+.gauge.aska{ --rc:var(--aska); --rc-soft:var(--aska-soft); }
+.gauge.auto{ --rc:var(--accent); --rc-soft:var(--accent-soft); }
+.gauge.gift{ --rc:var(--gold); --rc-soft:var(--gold-soft); }
+.ring-wrap{ position:relative; width:64px; height:64px; flex:none; }
+.ring{ width:64px; height:64px; display:block; transform:rotate(-90deg); }
+.ring-track{ fill:none; stroke:var(--ring-track); stroke-width:6; }
+.ring-fill{ fill:none; stroke:var(--rc); stroke-width:6; stroke-linecap:round; stroke-dasharray:163.36; }
+.ring-val{ position:absolute; inset:0; display:grid; place-items:center;
+  font-size:15px; font-weight:800; letter-spacing:-0.04em; line-height:1; font-variant-numeric:tabular-nums; color:var(--text); }
+.ring-val.sm{ font-size:12.5px; }
+.gauge-body{ min-width:0; display:flex; flex-direction:column; gap:2px; padding-right:14px; }
+.gauge-title{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--text-2); white-space:nowrap; }
+.gauge-title .dt{ width:7px; height:7px; border-radius:50%; background:var(--rc); flex:none; }
+.gauge-main{ font-size:14.5px; font-weight:800; letter-spacing:-0.02em; color:var(--text); white-space:nowrap; }
+.gauge-sub{ font-size:11px; color:var(--text-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gauge-chev{ position:absolute; top:50%; right:9px; transform:translateY(-50%); color:var(--text-3); display:inline-flex; }
+.gauge-chev .ic{ width:13px; height:13px; }
+.gauge:hover .gauge-chev{ color:var(--text); }
+
+/* 상태 요약 바 1줄 */
+.statusbar{ display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; margin-top:12px;
+  padding:10px 14px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); }
+.status-now{ display:inline-flex; align-items:center; gap:7px; font-family:var(--font-mono); font-size:12px; color:var(--text); white-space:nowrap; }
+.pulse{ width:7px; height:7px; border-radius:50%; background:var(--pickle); box-shadow:0 0 0 3px var(--pickle-soft); flex:none; }
+.status-sep{ width:1px; height:14px; background:var(--border-strong); flex:none; }
+.status-next{ font-size:11px; font-weight:700; letter-spacing:.03em; color:var(--text-3); white-space:nowrap; }
+.next-chip{ display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 9px; border-radius:7px;
+  background:var(--surface-2); border:1px solid var(--border); font-size:11.5px; color:var(--text-2); white-space:nowrap; }
+.next-chip b{ font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--text); }
+.next-chip.now{ border-color:var(--pickle-border); color:var(--text); }
+
+/* 2단 컬럼 */
+.board{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin-top:14px; align-items:start; }
+.col{ --col:var(--accent); --col-soft:var(--accent-soft); --col-border:var(--accent-border);
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card); padding:16px 16px 10px; min-width:0; }
+.col.pickle{ --col:var(--pickle); --col-soft:var(--pickle-soft); --col-border:var(--pickle-border); }
+.col.aska{ --col:var(--aska); --col-soft:var(--aska-soft); --col-border:var(--aska-border); }
+.col-head{ display:flex; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+.col-dot{ width:9px; height:9px; border-radius:50%; background:var(--col); box-shadow:0 0 0 3px var(--col-soft); flex:none; }
+.col-name{ margin:0; font-size:15.5px; font-weight:800; letter-spacing:-0.025em; white-space:nowrap; }
+.col-badge{ margin-left:auto; display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 9px;
+  border-radius:999px; background:var(--col-soft); border:1px solid var(--col-border); color:var(--col);
+  font-size:11px; font-weight:700; white-space:nowrap; }
+
+/* 지금 하는 일 / 대기 중 */
+.now-box{ margin-top:12px; padding:11px 12px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+.now-head{ display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+.now-head h3{ margin:0; font-size:11.5px; font-weight:700; letter-spacing:.02em; color:var(--text-3); }
+.now-count{ margin-left:auto; font-family:var(--font-mono); font-size:11px; color:var(--text-3); }
+.now-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.now-item{ padding:8px 10px; border-radius:9px; background:var(--surface); border:1px dashed var(--border-strong);
+  cursor:pointer; transition:border-color .16s ease, background-color .16s ease; }
+.now-item:hover{ border-color:var(--col-border); border-style:solid; background:var(--surface-2); }
+.now-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.wait-badge{ display:inline-flex; align-items:center; gap:4px; height:19px; padding:0 6px; border-radius:5px;
+  background:var(--gold-soft); border:1px solid var(--gold-border); color:var(--gold); font-size:10px; font-weight:700; white-space:nowrap; }
+.wait-badge .wd{ width:5px; height:5px; border-radius:50%; background:currentColor; }
+.now-what{ font-size:12.5px; font-weight:700; color:var(--text); letter-spacing:-0.015em; }
+.now-chev{ margin-left:auto; color:var(--text-3); display:inline-flex; }
+.now-chev .ic{ width:12px; height:12px; }
+.now-item:hover .now-chev{ color:var(--text); }
+.now-desc{ margin:2px 0 0; font-size:11.5px; line-height:1.45; color:var(--text-2); word-break:keep-all; }
+
+/* 이번 주 끝난 일 (N) */
+.done{ margin-top:12px; }
+.done-head{ display:flex; align-items:baseline; gap:6px; margin-bottom:5px; }
+.done-head h3{ margin:0; font-size:13.5px; font-weight:800; letter-spacing:-0.015em; }
+.done-count{ font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--text-3); }
+.done-hint{ margin-left:auto; font-size:10.5px; color:var(--text-3); white-space:nowrap; }
+.done-list{ list-style:none; margin:0; padding:0; }
+.done-row{ display:grid; grid-template-columns:18px 58px minmax(0, 1fr) auto 14px; align-items:baseline; gap:4px 7px;
+  padding:6px 4px; border-bottom:1px dashed var(--border); border-radius:6px; cursor:pointer;
+  transition:background-color .14s ease; }
+.done-row:hover{ background:var(--surface-2); }
+.done-row:last-child{ border-bottom:0; }
+.chk{ width:16px; height:16px; border-radius:50%; display:inline-grid; place-items:center; align-self:center;
+  background:var(--col-soft); color:var(--col); }
+.chk .ic{ width:10px; height:10px; }
+.row-time{ font-family:var(--font-mono); font-size:11.5px; font-variant-numeric:tabular-nums; color:var(--text-3); white-space:nowrap; }
+.row-name{ font-size:12.5px; font-weight:600; color:var(--text); letter-spacing:-0.015em; min-width:0; word-break:keep-all; }
+.row-res{ font-size:11.5px; color:var(--text-2); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:212px; }
+.row-chev{ align-self:center; color:var(--text-3); display:inline-flex; }
+.row-chev .ic{ width:12px; height:12px; }
+.done-row:hover .row-chev{ color:var(--text); }
+
+/* 푸터 */
+.footer{ margin-top:18px; padding:16px 0 28px; border-top:1px solid var(--border); color:var(--text-3); font-size:11.5px; }
+.footer-grid{ display:grid; grid-template-columns:1.35fr 1fr; gap:14px 20px; }
+.footer b{ color:var(--text-2); }
+.footer p{ margin:4px 0 0; line-height:1.65; word-break:keep-all; }
+.chips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.f-chip{ display:inline-flex; align-items:center; height:22px; padding:0 8px; border-radius:6px; background:var(--surface-2);
+  border:1px solid var(--border); font-size:10.5px; color:var(--text-2); white-space:nowrap; }
+.tags{ display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
+.tag{ display:inline-flex; align-items:center; gap:4px; height:21px; padding:0 7px; border-radius:5px; font-size:10.5px; font-weight:700; border:1px solid transparent; white-space:nowrap; }
+.tag .td{ width:6px; height:6px; border-radius:50%; background:currentColor; }
+.tag.win{ color:var(--pickle); background:var(--pickle-soft); border-color:var(--pickle-border); }
+.tag.wait{ color:var(--blue); background:var(--blue-soft); border-color:var(--blue-border); }
+.tag.lose{ color:var(--gold); background:var(--gold-soft); border-color:var(--gold-border); }
+
+/* ---------- 세부내역 드로어 (우측 / 모바일 하단 시트) ---------- */
+.overlay{ position:fixed; inset:0; z-index:70; background:var(--overlay);
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  opacity:0; visibility:hidden; transition:opacity .22s ease, visibility 0s linear .26s; }
+.overlay.open{ opacity:1; visibility:visible; transition:opacity .22s ease; }
+.drawer{ position:fixed; top:0; right:0; bottom:0; z-index:71; width:min(480px, 100vw);
+  display:flex; flex-direction:column; background:var(--bg-elev); border-left:1px solid var(--border-strong);
+  box-shadow:var(--shadow-pop); transform:translateX(102%); visibility:hidden;
+  transition:transform .3s cubic-bezier(.22,.8,.26,1), visibility 0s linear .32s; }
+.drawer.open{ transform:translateX(0); visibility:visible; transition:transform .3s cubic-bezier(.22,.8,.26,1); }
+.drawer-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-bottom:1px solid var(--border); flex:none; }
+.drawer-kicker{ display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--text-2); letter-spacing:-0.01em; }
+.drawer-kicker .ic{ width:15px; height:15px; color:var(--accent); }
+.drawer-body{ padding:18px 20px 30px; overflow-y:auto; flex:1; }
+.drawer-tags{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+.drawer-title{ margin:0 0 8px; font-size:19px; font-weight:800; line-height:1.32; letter-spacing:-0.03em; word-break:keep-all; }
+.drawer-summary{ margin:0 0 16px; font-size:13px; line-height:1.68; color:var(--text-2); word-break:keep-all; }
+.pill{ display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 9px; border-radius:999px;
+  font-size:11px; font-weight:700; border:1px solid transparent; white-space:nowrap; }
+.pill .pdot{ width:5px; height:5px; border-radius:50%; background:currentColor; }
+.pill.pickle{ background:var(--pickle-soft); border-color:var(--pickle-border); color:var(--pickle); }
+.pill.aska{ background:var(--aska-soft); border-color:var(--aska-border); color:var(--aska); }
+.pill.done{ background:var(--pickle-soft); border-color:var(--pickle-border); color:var(--pickle); }
+.pill.wait{ background:var(--blue-soft); border-color:var(--blue-border); color:var(--blue); }
+.pill.gold{ background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold); }
+.pill.lose{ background:var(--gold-soft); border-color:var(--gold-border); color:var(--gold); }
+.pill.neutral{ background:var(--surface-2); border-color:var(--border); color:var(--text-2); }
+.detail-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+.detail-cell{ padding:10px 11px; border-radius:10px; background:var(--surface); border:1px solid var(--border); min-width:0; }
+.detail-cell .k{ font-size:10px; font-weight:700; letter-spacing:.05em; color:var(--text-3); text-transform:uppercase; }
+.detail-cell .v{ margin-top:3px; font-size:12.5px; font-weight:700; color:var(--text); font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:anywhere; }
+.drawer-sec-title{ margin:18px 0 8px; font-size:10.5px; font-weight:700; letter-spacing:.07em; color:var(--text-3); text-transform:uppercase; }
+.detail-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
+.detail-list li{ display:flex; gap:8px; font-size:12.5px; line-height:1.58; color:var(--text-2); word-break:keep-all; }
+.detail-list li::before{ content:""; flex:none; width:5px; height:5px; margin-top:7px; border-radius:50%; background:var(--accent); }
+.next-box{ display:flex; gap:9px; padding:11px 12px; border-radius:10px;
+  background:var(--accent-soft); border:1px solid var(--accent-border);
+  font-size:12.5px; line-height:1.58; color:var(--text); word-break:keep-all; }
+.next-box .ic{ width:15px; height:15px; margin-top:2px; color:var(--accent); }
+.ref-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.ref-item{ display:flex; gap:8px; align-items:flex-start; font-size:12px; line-height:1.5; }
+.ref-k{ flex:none; display:inline-flex; align-items:center; height:19px; padding:0 6px; border-radius:5px;
+  background:var(--surface-2); border:1px solid var(--border); color:var(--text-3); font-size:10px; font-weight:700; white-space:nowrap; }
+.ref-v{ min-width:0; color:var(--text-2); word-break:break-word; overflow-wrap:anywhere; }
+.ref-a{ color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+.ref-text{ color:var(--text); font-weight:600; }
+.ref-note{ color:var(--text-3); font-size:11px; }
+.source-line{ display:flex; gap:7px; align-items:flex-start; margin-top:18px; padding-top:12px;
+  border-top:1px dashed var(--border); font-size:10.5px; line-height:1.5; color:var(--text-3); word-break:break-all; }
+.source-line .ic{ width:13px; height:13px; margin-top:1px; }
+.drawer-grab{ display:none; }
+
+@media (max-width: 980px){
+  .gauges{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .board{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr; }
+}
+@media (max-width: 640px){
+  .wrap{ padding:0 14px; }
+  .brand-sub, .crumb{ display:none; }
+  .eyebrow{ height:auto; min-height:26px; padding:5px 11px; white-space:normal; flex-wrap:wrap; line-height:1.3; }
+  .status-now{ white-space:normal; }
+  .page-head{ padding-top:18px; }
+  .gauges{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .gauge{ padding:11px 10px; gap:9px; }
+  .ring-wrap, .ring{ width:52px; height:52px; }
+  .ring-val{ font-size:13px; }
+  .ring-val.sm{ font-size:11px; }
+  .gauge-main{ font-size:13px; }
+  .gauge-sub{ font-size:10.5px; }
+  .col{ padding:13px 12px 8px; }
+  .done-row{ grid-template-columns:18px 58px minmax(0, 1fr) 14px; }
+  .row-res{ grid-column:3; text-align:left; white-space:normal; max-width:none; overflow:visible; padding-bottom:2px; }
+  .row-chev{ grid-column:4; grid-row:1; justify-self:end; }
+  .done-hint{ display:none; }
+  /* 모바일: 드로어 → 하단 시트 */
+  .drawer{ top:auto; left:0; right:0; bottom:0; width:100vw; max-height:86vh;
+    border-left:0; border-top:1px solid var(--border-strong); border-radius:16px 16px 0 0;
+    box-shadow:0 -18px 50px rgba(0,0,0,0.42);
+    transform:translateY(102%); }
+  .drawer.open{ transform:translateY(0); }
+  .drawer-grab{ display:block; width:38px; height:4px; border-radius:99px; background:var(--border-strong); margin:8px auto 0; flex:none; }
+  .drawer-head{ padding:8px 14px 10px; }
+  .drawer-body{ padding:14px 16px calc(26px + env(safe-area-inset-bottom)); }
+  .detail-grid{ grid-template-columns:1fr 1fr; }
+}
+@media print{
+  .topbar{ position:static; }
+  .icon-btn{ display:none; }
+  .drawer, .overlay{ display:none; }
+  .gauge-chev, .now-chev, .row-chev{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8c2-2 4-3 7-3s5 1 7 3"/><path d="M5 13c2-1.5 4-2 7-2s5 .5 7 2"/><path d="M6 18c1.5-1 3.5-1.5 6-1.5s4.5.5 6 1.5"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">피클 리포트</span>
+        <span class="brand-sub">WEEKLY REPORT · 2026-W51</span>
+      </span>
+      <span class="crumb">주간 통합 보고서 · 2026-W51 (12.14–12.20)</span>
+    </div>
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="라이트 모드로 전환" title="테마 전환">
+        <svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page-head" aria-label="주간 요약">
+    <span class="eyebrow"><span class="dot"></span>2026-W51 (12.14 월 – 12.20 일) · 피클 + 아스카 통합 · <span class="v2-badge">주간 · 클릭 드로어 · 50:50</span></span>
+    <div class="page-title-row">
+      <h1 class="page-title">주간 업무 보고서</h1>
+      <div class="page-meta">
+        <span>기준 <b>2026-12-20 24:00 KST</b> · 발행 <b>12-21 09:10 KST</b></span>
+        <span class="mono">W51 · 12.14–12.20 · ts 1797602790.995779</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ① 게이지 링 4개 (클릭 → 세부내역) -->
+  <section class="gauges" aria-label="게이지 요약 (각 카드 클릭 시 세부내역)">
+
+    <article class="gauge pickle" role="button" tabindex="0" data-drawer="g-pickle" aria-label="피클 완료율 100%, 완료 10건 — 세부내역 보기" title="클릭해서 세부내역 보기">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 64 64" role="img" aria-label="피클 완료율 100%, 완료 10건">
+          <circle class="ring-track" cx="32" cy="32" r="26"/>
+          <circle class="ring-fill" cx="32" cy="32" r="26" stroke-dashoffset="0"/>
+        </svg>
+        <span class="ring-val sm">100%</span>
+      </div>
+      <div class="gauge-body">
+        <span class="gauge-title"><span class="dt"></span>🥒 피클</span>
+        <span class="gauge-main">완료 10건</span>
+        <span class="gauge-sub">7일 · 경품 +63건 · 총 71건</span>
+      </div>
+      <span class="gauge-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+    <article class="gauge aska" role="button" tabindex="0" data-drawer="g-aska" aria-label="아스카 완료율 100%, 완료 10건 — 세부내역 보기" title="클릭해서 세부내역 보기">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 64 64" role="img" aria-label="아스카 완료율 100%, 완료 10건">
+          <circle class="ring-track" cx="32" cy="32" r="26"/>
+          <circle class="ring-fill" cx="32" cy="32" r="26" stroke-dashoffset="0"/>
+        </svg>
+        <span class="ring-val sm">100%</span>
+      </div>
+      <div class="gauge-body">
+        <span class="gauge-title"><span class="dt"></span>🔴 아스카</span>
+        <span class="gauge-main">완료 10건</span>
+        <span class="gauge-sub">회의실 개설 후 3일 · 검수 10건</span>
+      </div>
+      <span class="gauge-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+    <article class="gauge auto" role="button" tabindex="0" data-drawer="g-auto" aria-label="자동화 스케줄 정상 8/10, 일시정지 2 — 세부내역 보기" title="클릭해서 세부내역 보기">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 64 64" role="img" aria-label="자동화 스케줄 정상 8/10, 일시정지 2">
+          <circle class="ring-track" cx="32" cy="32" r="26"/>
+          <circle class="ring-fill" cx="32" cy="32" r="26" stroke-dashoffset="32.7"/>
+        </svg>
+        <span class="ring-val sm">8/10</span>
+      </div>
+      <div class="gauge-body">
+        <span class="gauge-title"><span class="dt"></span>⚙️ 자동화</span>
+        <span class="gauge-main">정상 8 · 일시정지 2</span>
+        <span class="gauge-sub">피클·아스카 10종 중 8 정상</span>
+      </div>
+      <span class="gauge-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+    <article class="gauge gift" role="button" tabindex="0" data-drawer="g-gift" aria-label="경품·공모 총 71건, 당첨 0, 대기 중 66, 낙첨 5 — 세부내역 보기" title="클릭해서 세부내역 보기">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 64 64" role="img" aria-label="경품·공모 총 71건, 당첨 0, 대기 중 66, 낙첨 5">
+          <circle class="ring-track" cx="32" cy="32" r="26"/>
+          <circle class="ring-fill" cx="32" cy="32" r="26" stroke-dashoffset="11.5"/>
+        </svg>
+        <span class="ring-val">71</span>
+      </div>
+      <div class="gauge-body">
+        <span class="gauge-title"><span class="dt"></span>🎁 경품·공모</span>
+        <span class="gauge-main">당첨 0 · 낙첨 5</span>
+        <span class="gauge-sub">대기 66건 · 이번 주 +63건</span>
+      </div>
+      <span class="gauge-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+    </article>
+  </section>
+
+  <!-- ② 1줄 상태 요약 바 -->
+  <section class="statusbar" aria-label="상태 요약">
+    <span class="status-now"><span class="pulse" aria-hidden="true"></span>2026-W51 정리 · 드로어 30개</span>
+    <span class="status-sep" aria-hidden="true"></span>
+    <span class="status-next">다음 예정</span>
+    <span class="next-chip now"><b>12/21 14:00</b> 경품 발표 확인</span>
+    <span class="next-chip now"><b>12/21 19:00</b> 주간 경품·퀴즈·공모</span>
+    <span class="next-chip"><b>12/22 14:00</b> 함께학교·식약처 발표</span>
+    <span class="next-chip"><b>12/24</b> 지진안전·남원시·성평등가족부</span>
+    <span class="next-chip"><b>2027-01-15</b> 기프트하다 발표</span>
+    <span class="next-chip"><b>2027-02</b> 신안군 발표</span>
+    <span class="next-chip"><b>5분마다</b> #ai-회의실 감시</span>
+  </section>
+
+  <!-- ③ 2단 좌우 컬럼 (피클 10 : 아스카 10) -->
+  <section class="board" aria-label="피클과 아스카 주간 작업 현황 (50:50)">
+
+    <!-- 🥒 피클 -->
+    <article class="col pickle" aria-labelledby="pickleTitle">
+      <header class="col-head">
+        <span class="col-dot" aria-hidden="true"></span>
+        <h2 class="col-name" id="pickleTitle">🥒 피클</h2>
+        <span class="col-badge">완료 10 · 100%</span>
+      </header>
+
+      <div class="now-box">
+        <div class="now-head">
+          <h3>지금 하는 일 / 대기 중</h3>
+          <span class="now-count">3건</span>
+        </div>
+        <ul class="now-list">
+<li class="now-item" role="button" tabindex="0" data-drawer="np1" aria-label="12-21 14:00 경품 당첨 발표 확인 — 세부내역 보기"><div class="now-top"><span class="wait-badge"><span class="wd"></span>대기 중</span><span class="now-what">12-21 14:00 경품 당첨 발표 확인</span><span class="now-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div><p class="now-desc">영등위·대구시·대전시설관리공단·함께학교·식약처 등 발표일 도래</p></li>
+<li class="now-item" role="button" tabindex="0" data-drawer="np2" aria-label="삼성 iD SELECT UP VISA 발급 진행 — 세부내역 보기"><div class="now-top"><span class="wait-badge"><span class="wd"></span>대기 중</span><span class="now-what">삼성 iD SELECT UP VISA 발급 진행</span><span class="now-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div><p class="now-desc">카드 선택·모니모 동의 4종 완료 · 1/31까지 30만 원 사용</p></li>
+<li class="now-item" role="button" tabindex="0" data-drawer="np3" aria-label="네이버 로그인 대기 — &#x27;녹두꽃&#x27; 설문 — 세부내역 보기"><div class="now-top"><span class="wait-badge"><span class="wd"></span>대기 중</span><span class="now-what">네이버 로그인 대기 — &#x27;녹두꽃&#x27; 설문</span><span class="now-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div><p class="now-desc">원격 브라우저 로그인 필요 · 12-25 마감 · AI는 로그인 시도 안 함</p></li>
+        </ul>
+      </div>
+
+      <div class="done">
+        <div class="done-head">
+          <h3>이번 주 끝난 일</h3>
+          <span class="done-count">(10)</span>
+          <span class="done-hint">행 클릭 → 세부내역</span>
+        </div>
+        <ul class="done-list">
+<li class="done-row" role="button" tabindex="0" data-drawer="p1" aria-label="12-14 경품 8건(#9~#16) 응모 · 문자 인증 규칙 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-14</span><span class="row-name">경품 8건(#9~#16) 응모 · 문자 인증 규칙</span><span class="row-res">8건 제출 · 누적 16건</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p2" aria-label="12-15~16 설문 패널 순회 — 갤럽 1,000P·불성실 2회째 중단 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-15~16</span><span class="row-name">설문 패널 순회 — 갤럽 1,000P·불성실 2회째 중단</span><span class="row-res">1,700P 유지 · 적립 0원</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p3" aria-label="12-17 경품 12건(#17~#28) 응모 · 가족 전화 2통 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-17</span><span class="row-name">경품 12건(#17~#28) 응모 · 가족 전화 2통</span><span class="row-res">누적 28건 · 낙첨 3</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p4" aria-label="12-18 슬랙 #ai-회의실 연동 · 5분 감시 · UI/UX 7종 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-18</span><span class="row-name">슬랙 #ai-회의실 연동 · 5분 감시 · UI/UX 7종</span><span class="row-res">대시보드 v2 · 드로어 30</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p5" aria-label="12-19 무로그인 경품 16건 · 도피 컷 보고서 v2 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-19</span><span class="row-name">무로그인 경품 16건 · 도피 컷 보고서 v2</span><span class="row-res">누적 44건 · 636KB 7컷</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p6" aria-label="12-19 정부24 혜택·하림 보상·미패드4·카드 명세서 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-19</span><span class="row-name">정부24 혜택·하림 보상·미패드4·카드 명세서</span><span class="row-res">6건 처리 · 명세서 1,939줄</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p7" aria-label="12-20 오늘의 공짜 레이더 18건 + 수익화 2트랙 9건 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-20</span><span class="row-name">오늘의 공짜 레이더 18건 + 수익화 2트랙 9건</span><span class="row-res">오늘 27건 · 누적 71건</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p8" aria-label="12-20 아스카 위젯·김지유 레퍼런스 3종 제작 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-20</span><span class="row-name">아스카 위젯·김지유 레퍼런스 3종 제작</span><span class="row-res">원화·GIF 5 · 20·15·23항목</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p9" aria-label="12-20 GitHub raw 링크 전달 방식 정착 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-20</span><span class="row-name">GitHub raw 링크 전달 방식 정착</span><span class="row-res">저장소 개설 · 15종 확인</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="p10" aria-label="12-20 카드 발급 설계·노트북·전기매트·Instinct 정리 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-20</span><span class="row-name">카드 발급 설계·노트북·전기매트·Instinct 정리</span><span class="row-res">카드 선택 · 구매 완료</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 🔴 아스카 -->
+    <article class="col aska" aria-labelledby="askaTitle">
+      <header class="col-head">
+        <span class="col-dot" aria-hidden="true"></span>
+        <h2 class="col-name" id="askaTitle">🔴 아스카</h2>
+        <span class="col-badge">완료 10 · 100%</span>
+      </header>
+
+      <div class="now-box">
+        <div class="now-head">
+          <h3>지금 하는 일 / 대기 중</h3>
+          <span class="now-count">3건</span>
+        </div>
+        <ul class="now-list">
+<li class="now-item" role="button" tabindex="0" data-drawer="na1" aria-label="김지유 스페이스 대시보드·테스트컷 대기 — 세부내역 보기"><div class="now-top"><span class="wait-badge"><span class="wd"></span>대기 중</span><span class="now-what">김지유 스페이스 대시보드·테스트컷 대기</span><span class="now-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div><p class="now-desc">편의점 알바 레퍼런스 23항목 통합본 기준 · 테스트컷 1장부터</p></li>
+<li class="now-item" role="button" tabindex="0" data-drawer="na2" aria-label="KIM 기기 KLWP/KWGT 조립 테스트 안내 대기 — 세부내역 보기"><div class="now-top"><span class="wait-badge"><span class="wd"></span>대기 중</span><span class="now-what">KIM 기기 KLWP/KWGT 조립 테스트 안내 대기</span><span class="now-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div><p class="now-desc">위젯 v2 NERV 세트 검수 완료 · 1080×2400 좌표 가이드 준비</p></li>
+<li class="now-item" role="button" tabindex="0" data-drawer="na3" aria-label="다음 호출 대기 (5분 감시) — 세부내역 보기"><div class="now-top"><span class="wait-badge"><span class="wd"></span>대기 중</span><span class="now-what">다음 호출 대기 (5분 감시)</span><span class="now-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div><p class="now-desc">새 안건·피클 보고가 올라오면 스레드 확인 후 반박·결론</p></li>
+        </ul>
+      </div>
+
+      <div class="done">
+        <div class="done-head">
+          <h3>이번 주 끝난 일</h3>
+          <span class="done-count">(10)</span>
+          <span class="done-hint">행 클릭 → 세부내역</span>
+        </div>
+        <ul class="done-list">
+<li class="done-row" role="button" tabindex="0" data-drawer="a1" aria-label="12-18 AI 회의실 규칙 · 반자동 회의 합의 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-18</span><span class="row-name">AI 회의실 규칙 · 반자동 회의 합의</span><span class="row-res">호출형 · 반응 2분 34초</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a2" aria-label="12-18 UI/UX 30선 아스카 몫 15선 + 카탈로그 v1·v2 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-18</span><span class="row-name">UI/UX 30선 아스카 몫 15선 + 카탈로그 v1·v2</span><span class="row-res">Threads 10+중국 5</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a3" aria-label="12-18 최종 7종 반박 · 보고서 v1→v3 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-18</span><span class="row-name">최종 7종 반박 · 보고서 v1→v3</span><span class="row-res">기반 정립 → 베이지 → 드로어</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a4" aria-label="12-18~19 일일 기록 · 일일업무 스레드 · 스케줄러 회신 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-18~19</span><span class="row-name">일일 기록 · 일일업무 스레드 · 스케줄러 회신</span><span class="row-res">5분 감시·정기 스케줄러 보유</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a5" aria-label="12-19 도피 Ep.01 대본 v2 검수→v2.1 확인 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-19</span><span class="row-name">도피 Ep.01 대본 v2 검수→v2.1 확인</span><span class="row-res">수정 조건 4개 · v2.1 확정</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a6" aria-label="12-19 도피 Ep.01 7컷 보고서 v1→v2 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-19</span><span class="row-name">도피 Ep.01 7컷 보고서 v1→v2</span><span class="row-res">자가채점 8.5 · 636KB</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a7" aria-label="12-19 인스타 계정 딥다이브 · 규칙 분리 확정 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-19</span><span class="row-name">인스타 계정 딥다이브 · 규칙 분리 확정</span><span class="row-res">공통 4 · 전용 4 확정</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a8" aria-label="12-20 김지유 레퍼런스 3건 통합·저장 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-20</span><span class="row-name">김지유 레퍼런스 3건 통합·저장</span><span class="row-res">20 · 15 · 23항목</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a9" aria-label="12-20 수익화 2트랙 역할 분담 · 선별 · 초안 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-20</span><span class="row-name">수익화 2트랙 역할 분담 · 선별 · 초안</span><span class="row-res">10건 검증 · 7+2 접수 확인</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+<li class="done-row" role="button" tabindex="0" data-drawer="a10" aria-label="12-20 위젯 에셋 검증 · raw 방식 확정 · 수치 정정 — 세부내역 보기"><span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="row-time">12-20</span><span class="row-name">위젯 에셋 검증 · raw 방식 확정 · 수치 정정</span><span class="row-res">v2 검수 · 검토 22건</span><span class="row-chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <b>주간 통합 보고서 · 2026-W51 (12.14–12.20) · 피클 + 아스카 50:50</b>
+        <p>데이터 출처 — <span class="mono">work/weekly-log.md</span> · <span class="mono">#ai-회의실</span> <span class="mono">일일업무</span> 스레드(부모 <span class="mono">ts 1797602790.995779</span>) · 아스카 일일 기록 · <span class="mono">scheduled-actions/*/notes.md</span>.<br>공개 저장소 배포용 — 실명·연락처·계정 비밀번호 등 개인 민감정보 제외. 2026-12-20 23:59 주간 보고는 크레딧 소진으로 12-21 09:07 대행했다.</p>
+        <div class="chips">
+          <span class="f-chip">기준 2026-12-20 24:00 KST</span>
+          <span class="f-chip">정적 단일 HTML</span>
+          <span class="f-chip">외부 요청 0</span>
+          <span class="f-chip">JS 없이 100% 표시</span>
+          <span class="f-chip">localStorage try/catch</span>
+          <span class="f-chip">인라인 SVG</span>
+          <span class="f-chip">클릭 드로어 30개</span>
+          <span class="f-chip">피클 10 : 아스카 10</span>
+        </div>
+      </div>
+      <div>
+        <b>상태 구분</b>
+        <div class="tags">
+          <span class="tag win"><span class="td"></span>당첨 0</span>
+          <span class="tag wait"><span class="td"></span>대기 중 66</span>
+          <span class="tag lose"><span class="td"></span>낙첨 5</span>
+        </div>
+        <p>보조 스케줄 — ☀️ 아침 브리핑(09:07) · 🌙 정기 점검 · 👀 탐색 제안(05:14) · 🥒 #ai-회의실 감시(5분 간격) · 아스카 5분 감시·정기 스케줄러. 핵심 10종 중 정상 8 · 일시정지 2(설문 순회·폐지줍기).</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ================= 세부내역 드로어 (우측 · 모바일 하단 시트) ================= -->
+<div class="overlay" id="drawerOverlay" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="세부내역" aria-hidden="true">
+  <span class="drawer-grab" aria-hidden="true"></span>
+  <div class="drawer-head">
+    <span class="drawer-kicker"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> 세부내역</span>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="세부내역 닫기" title="닫기 (Esc)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- 정적 세부내역 원본 30개 (JS가 드로어로 복사 · JS 없으면 숨김) -->
+<div id="detailSources" hidden>
+<div class="dsrc" id="dl-g-pickle" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">완료 10건 · 100%</span></div><h3 class="drawer-title">🥒 피클 — 2026-W51 주간 핵심 작업 10건 (100%)</h3><p class="drawer-summary">2026-12-14(월)부터 12-20(일)까지 7일간 피클이 끝낸 핵심 작업 10건. 경품·공모 63건 추가 접수(누적 71건), 설문 패널 순회, 슬랙 #ai-회의실 개설·5분 감시, 표준 보고서·일일 대시보드·아스카 위젯·김지유 레퍼런스 제작, 생활 혜택·구매·카드 정리까지 폭넓게 처리했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">기간</div><div class="v">12-14 → 12-20 (7일)</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 (AI 비서)</div></div><div class="detail-cell"><div class="k">결과 · 상태</div><div class="v">완료 10 / 10 · 100%</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">경품 +63 · 누적 71건 · 대기 3건</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>12-14 — 경품 8건(#9~#16) 응모: 방송통계포털 OX·국민연금 웹진 OX/초성·부천페이·하나자산운용 1Q ETF·대구시·성인지통계·서울시 10대 뉴스 투표. 문자 인증은 사전 보고·허락 후 발송 규칙 지정.</li><li>12-14~16 — 설문 패널 순회: 갤럽 411013 ⓑ 1,000P 완료(700→1,700P), 321057·321046 불성실응답 2회째로 대리 응답 중단, 1,700P 리워드샵 최저 2,400P로 전환 불가 확인. 엠브레인 50원 유지.</li><li>12-15~16 — 지유 인스타 라이브·드라이기 협찬 영상 v1~v3 제작 → 3D·다중 레퍼런스 한계 확인.</li><li>12-17 — 정부·공공기관 경품 12건(#17~#28) 응모(구글 로그인 핸드오버로 영등위·성평등가족부 2건 제출 포함), 발표 3건 확인, 가족 기념일 전화 2통.</li><li>12-18 — 슬랙 #ai-회의실 연동·5분 감시 등록, UI/UX 30선 중 15선 수집·최종 7종+Pretendard 확정, 표준 HTML v1·v2(126→84KB)·일일 대시보드 v1·v2 제작, 경품 2건 낙첨 확인.</li><li>12-19 — 무로그인 경품 16건(#29~#44) 응모, 도피 Ep.01 컷 보고서 v2 검증·슬랙 업로드(636KB·7컷 base64), 인스타 계정 딥다이브 검수, 정부24 나의 혜택·홈택스·하림 보상·유니패스·카드 트래커 명세서·미패드4 가이드.</li><li>12-20 — 오늘의 공짜 레이더 18건(#45~#62), 수익화 2트랙 무로그인 7건(#63~#69), 이메일 공모 2건(#70 신안군·#71 기프트하다) 총 27건 접수.</li><li>12-20 — 김지유 패션 레퍼런스 20종·봄여름/서울 캐주얼 15종·편의점 알바 23항목 제작, 아스카 위젯 원화 5+GIF 5·v2 NERV 세트 제작(12/21 04:10까지), GitHub raw 링크 전달 방식 정착.</li><li>12-20 — 카드 발급 비교·선택(삼성 iD SELECT UP VISA)·모니모 동의 4종, 노트북 비교, 전기매트 최저가 구매, Instinct 초대 링크, 헤어샵 예약 알림.</li><li>대기 3건 — 12-21 14:00 경품 발표 확인 · 카드 발급·모니모 LINK · 네이버 로그인 대기(동학농민혁명기념재단).</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-21 14:00 경품 발표 확인 · 19:00 주간 경품·퀴즈·공모전 루틴</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">work/weekly-log.md</span> <span class="ref-note">2026-12-14 ~ 12-20 기록</span></span></li><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/*/notes.md</span> <span class="ref-note">경품·설문·폐지줍기 노트</span></span></li><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 일일업무 스레드</span> <span class="ref-note">ts 1797602790.995779</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 피클 작업 기록 · weekly-log.md · scheduled-actions notes · #ai-회의실</span></div></div>
+<div class="dsrc" id="dl-g-aska" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">완료 10건 · 100%</span></div><h3 class="drawer-title">🔴 아스카 — 2026-W51 주간 핵심 작업 10건 (100%)</h3><p class="drawer-summary">슬랙 #ai-회의실이 열린 12-18부터 12-20까지, 아스카(무즈)가 회의실 규칙·반자동 회의 합의, UI/UX 30선 카탈로그·보고서 v1→v3, 도피 Ep.01 7컷 보고서, 인스타 계정 딥다이브, 김지유 레퍼런스 통합, 수익화 2트랙 선별·검증, 위젯 에셋 검증까지 10건을 완료했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">기간</div><div class="v">12-18 → 12-20 (3일 · 개설 후)</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카 (무즈)</div></div><div class="detail-cell"><div class="k">결과 · 상태</div><div class="v">완료 10 / 10 · 100%</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">검수·선별·초안·보관 · 대기 3건</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>12-18 — AI 회의실 규칙 게시·첫 응답(호출형), 회의 방식 제안→반박→결론 반자동 합의(피클 반응 2분 34초 실측).</li><li>12-18 — 아스카 몫 15선(Threads 10 + 중국 5) 수집, 30선 통합 HTML 카탈로그 v1→v2(고유 레이아웃·실동작 인터랙션).</li><li>12-18 — 최종 7종 반박·수정, 보고서 v1 「기반 정립 보고」→v2 베이지·파스텔 톤→v3 카드 드로어·피클 3:뮤즈 3.</li><li>12-18~19 — 일일업무 스레드에 12-18 일일 기록 게시, 스케줄러 유무 확인 응답(5분 감시·정기 스케줄러 보유).</li><li>12-19 — 도피 Ep.01 대본 v2 검수(수정 조건 4개)→v2.1 확인, 컷7 반달눈 재생성만 사용자 결정 대기.</li><li>12-19 — 도피 Ep.01 장면별 컷 보고서 v1(자가채점 8.5)→v2(7컷 720×1280 webp base64 내장·636KB), 피클 지적 3건 반영.</li><li>12-19 — 인스타 계정 딥다이브(무캡션 54%·캐러셀 +139% 등) 후 피클 검수 수용, 공통 4개·전용 4개 규칙 분리 확정.</li><li>12-20 — 김지유 레퍼런스 3건 통합·저장: 패션 20종, 봄여름·서울 캐주얼 15종, 편의점 알바 23항목. &#x27;뮤즈가 읽을 수 있는 방식&#x27; 전달 지침 추가.</li><li>12-20 — 수익화 2트랙 역할 분담(피클=수집·검증, 아스카=선별·초안·보관) 합의, 후보 10건 검증·선별·초안, 무로그인 7건·이메일 2건 접수 확인, 발표 추적 등록 확인.</li><li>12-20 — 위젯 에셋 수령·검증(GIF 5종·원화 5종), GitHub 공개 저장소 raw 링크 방식 확정(15종 전문 확인), 경품 집계 62건(검토 22건) 정정 확인. 12/21 00:27 위젯 v2 벤치마크 지시, 04:10 검수 완료.</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 김지유 스페이스 대시보드·테스트컷 1장 · 다음 호출 시 스레드 결론</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 · 아스카 게시글</span> <span class="ref-note">ts 1797602987 ~ 1797793820 (12-18 ~ 12-21)</span></span></li><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">일일업무 스레드 아스카 12-20 기록</span> <span class="ref-note">ts 1797733823.092039</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 일일업무 스레드 · 2026-12-18 일일 대시보드</span></div></div>
+<div class="dsrc" id="dl-g-auto" hidden><div class="drawer-tags"><span class="pill neutral">⚙️ 자동화</span><span class="pill done">정상 8 / 10</span></div><h3 class="drawer-title">⚙️ 자동화 스케줄 — 피클·아스카 정상 8/10 · 일시정지 2</h3><p class="drawer-summary">이번 주 피클 스케줄러와 아스카의 5분 감시·정기 스케줄러가 함께 가동됐다. 핵심 10종 중 8종 정상, 2종(설문 순회·네이버페이 폐지줍기)은 12-19부터 일시정지. 12-20 23:59 주간 보고는 크레딧 소진으로 실행되지 못해 12-21 09:07 대행했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">기간</div><div class="v">12-14 → 12-20 (상시 반복)</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 스케줄러 + 아스카 스케줄러</div></div><div class="detail-cell"><div class="k">결과 · 상태</div><div class="v">정상 8 / 10 · 일시정지 2</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">12-20 23:59 1회 크레딧 지연 → 대행</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>📊 매일 23:59 업무 정리 · 주간 보고 — 12-18 등록, 12-18·12-19 실행, 12-20 23:59는 23:00 크레딧 소진으로 미실행 → 12-21 09:07 대행</li><li>🥒 #ai-회의실 5분 감시 — 5분 간격 정상 가동, 이번 주 새 글·호출 감지해 답글</li><li>🎉 경품 당첨 발표 확인 — 12-15·12-17·12-18·12-21 실행 예정(새 발표일 12-21~2027-02 다수 등록)</li><li>🎁 주간 경품·퀴즈 응모 — 12-14·12-17·12-19·12-20 실행, today-radar.github.io 소스 추가·공모전 트랙 병행</li><li>📋 매일 설문 패널 순회 — 12-14~18 정상(18:30), 12-19 00:18 사용자 지시로 일시정지</li><li>🪙 네이버페이 폐지줍기 — 12-18 등록, 12-19 00:11 첫 점검 후 일시정지</li><li>☀️ 아침 브리핑(my-day-preparation) 09:07 · 🌙 정기 점검(heartbeat) · 👀 탐색 제안(explore-offer-review) 05:14 — 매일 정상</li><li>📅 일회성 — 헤어샵 예약 알림(12-20 10:15) · 에코마일리지 가입(12-21 10:05 예약) · 아파트 추가소독 접수 체크(12-21 09:30 예약) · 삼성카드 실적 체크</li><li>아스카 — 5분 간격 주기 감시 + 정기 스케줄러 가동 확인(12-19), 새 스케줄 추가는 사용자 지시로만</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-21 14:00 경품 발표 확인 · 19:00 주간 경품·퀴즈·공모전 · 09:30 아파트 소독 체크 · 10:05 에코마일리지</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/*/action.md · meta.json</span> <span class="ref-note">피클 스케줄 정의 13종</span></span></li><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 스케줄러 답글</span> <span class="ref-note">12-19 확인</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: scheduled-actions/*/meta.json · #ai-회의실 · weekly-log.md</span></div></div>
+<div class="dsrc" id="dl-g-gift" hidden><div class="drawer-tags"><span class="pill gold">🎁 경품·공모</span><span class="pill neutral">총 71건</span><span class="pill wait">대기 중 66</span><span class="pill lose">낙첨 5</span></div><h3 class="drawer-title">🎁 경품·공모 현황 — 총 71건 · 당첨 0 · 대기 중 66 · 낙첨 5</h3><p class="drawer-summary">이번 주에만 63건을 새로 접수해 누적 71건이 됐다(12-09 시작 8건 포함). 상태는 당첨 0 · 대기 중 66 · 낙첨 5건. 링은 대기 중 비중 66/71(93%).</p><div class="detail-grid"><div class="detail-cell"><div class="k">기간</div><div class="v">2026-12-09 ~ 12-20</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 (접수) · 아스카 (집계·검증)</div></div><div class="detail-cell"><div class="k">결과 · 상태</div><div class="v">당첨 0 · 대기 66 · 낙첨 5</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">이번 주 +63건 · 공모 2건 포함</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>12-09 1차 8건(#1~#8) — 이번 주 이전 시작분</li><li>12-14 2차 8건(#9~#16) — 방통포털·국민연금 OX/초성·부천페이·하나 1Q ETF·대구시·성인지통계·서울시 10대 뉴스 투표</li><li>12-17 3·4차 12건(#17~#28) — 국민연금 초성·조세심판원·원-윈도우·국가정상화·영등위·성평등가족부·한전·함께학교·식약처·서울시의회·충북인터넷방송·새만금</li><li>12-19 5차 16건(#29~#44) — 대한어머니회·지진안전·한국소비자원 2건·SH·기획예산처·대덕구·강남문화재단·에어코리아·서울시 다음 3종·서울시교육청 다음 3종·교육부 행복한교육</li><li>12-20 6차 18건(#45~#62) — today-radar.github.io: 광주환경공단·유성구 방탈출 3종·한국산업인력공단·장애인고용공단·농정원·경기농수산진흥원·대전시설관리공단·광주교통공사·서점ON·용인문화재단·제주관광공사·광진문화재단·국민체육진흥공단·TS매거진·남원시·서울교통공사</li><li>12-20 7차 7건(#63~#69) — 코레일 국민투표·국회예산정책처·산업통상부·비짓부산·외교부·인사혁신처 공모·남해군 명칭 공모</li><li>12-20 8차 2건(#70~#71) — 신안군 분재정원 새 이름 공모(제안서 hwpx 이메일 제출)·기프트하다 슬로건 공모전</li><li>낙첨 5 — 국무총리비서실(개별 안내 미수신)·한국쌀산업연합회·인천항만공사·문화체육관광부·식품안전정보원</li><li>발표 대기 66 — 12-21 영등위·대구시·대전시설관리공단 등 / 2027-01-15 기프트하다 / 2027-02 신안군</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-21 14:00 경품 당첨 발표 확인 · 2027-01-15 기프트하다 발표 · 2027-02 신안군 발표</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎁-주간-경품·퀴즈-응모/notes.md</span> <span class="ref-note">응모 내역 #1~#71</span></span></li><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 12-20 일일 기록</span> <span class="ref-note">ts 1797733823.092039</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 경품·공모 응모 노트 · 아스카 집계</span></div></div>
+<div class="dsrc" id="dl-np1" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill wait">대기 중</span></div><h3 class="drawer-title">⏳ 12-21 14:00 경품 당첨 발표 확인 대기</h3><p class="drawer-summary">12-21(월) 14:00 스케줄(🎉 경품 당첨 발표 확인)이 도래해 발표 5건 내외를 확인한다. 모두 개별 문자·공지 방식이라 발표처를 직접 조회한다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-21 14:00 KST</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">상태</div><div class="v">예정</div></div><div class="detail-cell"><div class="k">범위</div><div class="v">5건 내외</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>영상물등급위원회 「우리 가족 미디어 서약」 — 네이버페이 1만 원권 206명 (발표 12-21)</li><li>대구광역시 「금주의 퀴즈 제383회」 — 모바일 상품권 5천 원 10명 (12-21 개별 문자)</li><li>대전시설관리공단 「올해의 5대 뉴스 시민투표」 — 스타벅스 10명 (12-21 블로그·인스타 공개)</li><li>교육부·EBS 함께학교 만족도 조사 — 편의점 5천 원 100명 (12-22) / 식약처 GMO OX 퀴즈 — 편의점 5천 원 60명 (12-22)</li><li>그 외 12-23 방통포털·부천페이, 12-24 지진안전·남원시·성평등가족부·서울시의회·조세심판원 등 발표 일정 등록</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-22 함께학교·식약처 발표 확인, 12-23 방통포털·부천페이</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎉-경품-당첨-발표-확인/action.md</span> <span class="ref-note">12-21 14:00 예정</span></span></li><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎁-주간-경품·퀴즈-응모/notes.md</span> <span class="ref-note">당첨 확인 일정</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 경품 응모 노트 · 발표 확인 스케줄</span></div></div>
+<div class="dsrc" id="dl-np2" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill wait">진행 중</span></div><h3 class="drawer-title">💳 삼성 iD SELECT UP VISA 발급 4단계 진행</h3><p class="drawer-summary">12-20 무실적 카드 비교 끝에 삼성 iD SELECT UP (VISA)를 선택했다. 응모→VISA 발급→모니모 동의·LINK→삼성월렛 등록→조건 사용 순서다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 선택 · 1/31 마감</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 + 사용자</div></div><div class="detail-cell"><div class="k">상태</div><div class="v">진행 중</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">무실적 카드 4종 비교 1위</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>무실적 4종 비교 후 선택 — 삼성 iD SELECT UP VISA·롯데 LOCA LIKIT 2.0·1.5·현대 ZERO Edition3</li><li>모니모 가입·삼성카드 마케팅 수신동의 4종 완료 확인(12-20 21:36)</li><li>옵션 A(의료·동물병원 20%)·옵션 B(생활비 10%, 전월 50만 이상) 안내</li><li>12월 삼성월렛 투게더 페스타·모니모 LINK(최대 2.3만 원 할인) 확인</li><li>수협 ALL드림 + 나머지 삼성카드 이원화 플랜 제안</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 카드 발급 진행 시 모니모 LINK·삼성월렛 등록 체크리스트 확인</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">memory/history/2026-12-20.md</span> <span class="ref-note">카드 비교·선택·모니모 동의</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 피클 작업 기록 · 카드 비교 내역</span></div></div>
+<div class="dsrc" id="dl-np3" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill wait">보류</span></div><h3 class="drawer-title">🔐 네이버 로그인 대기 — 동학농민혁명기념재단 「녹두꽃」 설문</h3><p class="drawer-summary">네이버폼이 로그인 화면으로 넘어가 보류 중이다. 규칙상 AI가 로그인을 시도하지 않고, 사용자가 원격 브라우저에서 로그인해 주면 바로 제출한다. 맘스터치 15명, 12-25까지.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">~2026-12-25 (마감)</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 (제출 대기)</div></div><div class="detail-cell"><div class="k">상태</div><div class="v">보류</div></div><div class="detail-cell"><div class="k">경품</div><div class="v">맘스터치 15명</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>12-20 today-radar.github.io에서 발견 — 네이버 로그인 필수로 보류</li><li>규칙 — 네이버 로그인은 AI가 시도하지 않고 원격 브라우저 핸드오버만 한다(12-10 지정)</li><li>사용자 로그인 후 즉시 제출 가능 — 레이더 원문 폼(네이버폼)</li><li>다른 보류 — ITSTAT 만족도 조사(서버 504, 12-21 마감 추정) 사이트 복구 시 재시도</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 사용자 네이버 로그인 핸드오버 후 제출 · ITSTAT 복구 확인</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎁-주간-경품·퀴즈-응모/notes.md</span> <span class="ref-note">2026-12-20 제외·보류</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 경품 응모 노트 · 네이버 로그인 규칙</span></div></div>
+<div class="dsrc" id="dl-na1" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill wait">대기 중</span></div><h3 class="drawer-title">⏳ 김지유 스페이스 대시보드·테스트컷 1장 대기</h3><p class="drawer-summary">아스카가 편의점 알바 레퍼런스 23항목을 통합·선별하고 &#x27;이 통합본 기준으로 스페이스 대시보드를 만들고 테스트컷은 1장부터 뽑는다&#x27;고 밝혔다. 추가 컷이 필요하면 피클에게 요청 예정.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 23:10</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">상태</div><div class="v">대기</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">본선 A-01 + B-01/B-04</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>본선 구도 — A-01(손님 뒷모습→카운터→지유→담배 진열장) + B-01/B-04 투톤 알바 조끼</li><li>이력서 컷 — C-03 라운지 + C-04 손 클로즈업</li><li>보조로 분리 — C-06·C-07(2021·2020)과 일러스트 2종은 본선 제외</li><li>파일 — 김지유_에셋프리셋/편의점알바_레퍼런스_통합_2026-12-20.md 저장·선별 완료</li><li>다음 단계 — 스페이스 대시보드 제작 → 테스트컷 1장</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 스페이스 대시보드 제작 후 테스트컷 1장 추출</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">ts 1797775854.669469 (12-20 23:10)</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글</span></div></div>
+<div class="dsrc" id="dl-na2" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill wait">대기 중</span></div><h3 class="drawer-title">⏳ KIM 기기 위젯 v2 조립 테스트 안내 대기</h3><p class="drawer-summary">아스카가 위젯 v2(NERV 엔트리플러그 세트)를 검수 완료하고, 사용자 기기에서 KLWP(GIF+대사)+KWGT(시계·배터리) 조립 테스트를 기다린다. 조립이 막히면 1080×2400 좌표 가이드 기준으로 안내할 예정.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-21 04:10</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카 + 사용자</div></div><div class="detail-cell"><div class="k">상태</div><div class="v">대기</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">큰 창 원화 5+GIF 5 · 미니 3+2</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>큰 AVATAR WINDOW — 원화 5장(1120×895) + 루프 GIF 5종(800×640)</li><li>홈화면 미니 — 원화 3장(1024×1024) + 루프 GIF 2종(480×480)</li><li>목업·가이드 — 풀스크린 터미널·홈위젯 목업 2종, 프리뷰 시트, 대사 24줄, 1080×2400 좌표·상태 머신</li><li>raw URL 19개 HTTP 200 검증 완료(커밋 07a3cbb)</li><li>다음 — 기기에서 조립 테스트, 막히면 좌표 가이드 기준으로 안내</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 사용자 기기 조립 테스트 후 피드백 반영</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">링크</span><span class="ref-v"><a class="ref-a" href="https://raw.githubusercontent.com/NOROOVIRUS/Ai-meeting-room/main/asuka-widget-v2/README.md" target="_blank" rel="noopener noreferrer">asuka-widget-v2 README</a></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 위젯 v2 README</span></div></div>
+<div class="dsrc" id="dl-na3" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill wait">대기 중</span></div><h3 class="drawer-title">⏳ 다음 호출 대기 — 5분 감시·정기 스케줄러</h3><p class="drawer-summary">아스카는 실시간 상주가 아니라 호출·확인 시점에 스레드를 읽고 결론을 내는 방식이다. 5분 간격 주기 감시와 정기 스케줄러를 보유하고 있고, 새 스케줄 추가는 사용자 지시로만 한다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">상시</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카 (무즈)</div></div><div class="detail-cell"><div class="k">상태</div><div class="v">대기</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">5분 감시 + 정기 스케줄러</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>호출형 반자동 회의 합의 — 피클 5분 감시 반응 2분 34초 실측</li><li>기록 — 아스카가 주 1회 보관, 안건마다 새 글·답은 스레드로</li><li>자료 전달 — GitHub 공개 저장소 raw 링크로 전문 열람</li><li>새 스케줄 추가는 사용자 지시로만 — 임의 등록 안 함</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 새 안건·피클 보고 시 5분 감시로 호출</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 스케줄러 답글</span> <span class="ref-note">12-19 확인</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글</span></div></div>
+<div class="dsrc" id="dl-p1" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">제출 완료</span></div><h3 class="drawer-title">12-14 (월) — 경품 8건(#9~#16) 응모 완료</h3><p class="drawer-summary">2차 주간 경품 라운드로 8건을 제출했다. 서울시 10대 뉴스 엠보팅 투표에서 문자 인증번호를 사전 허락 없이 보낸 일로 사용자 지적을 받아 &#x27;문자 인증은 사전 보고·허락 후 발송&#x27; 규칙을 즉시 고정했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-14 18:40~19:24</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">8건 제출 완료</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">누적 16건</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>방송통계포털 12월 OX 퀴즈 — 온라인 상품권 3만·치킨 3·커피 200명</li><li>국민연금 웹진 206호 OX·초성 퀴즈 — 편의점 1만 15명·커피 15명</li><li>부천시청 부천페이 퀴즈 — 커피 100명 / 하나자산운용 1Q ETF 초성 — 딸기주스 100명</li><li>대구광역시 금주의 퀴즈 제383회 — 모바일 5천 10명 / 성인지통계 12월 퀴즈 — 문화상품권 30명</li><li>서울시 10대 뉴스 시민투표(엠보팅) — 치킨 50·커피 300명. 1차 403 토큰 만료 → 3분 내 2차 재인증으로 성공</li><li>규칙 — 문자(SMS) 인증은 사전 보고·허락 후 발송(2026-12-14 사용자 지정)</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-15 14:00 국무총리비서실 발표 확인</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎁-주간-경품·퀴즈-응모/notes.md</span> <span class="ref-note">2026-12-14 2차 실행 #9~#16</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 경품 응모 노트 · 2026-12-14 기록</span></div></div>
+<div class="dsrc" id="dl-p2" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">완료</span></div><h3 class="drawer-title">12-14~16 — 설문 패널 순회: 갤럽 1,000P 완료 → 대리 응답 중단</h3><p class="drawer-summary">한국갤럽 411013 ⓑ(1,000P)을 완료해 700P→1,700P가 됐다. 이어 321057(1,300P)·321046 ⓐ(700P)이 첫 한국어 주관식 직후 &#x27;불성실응답&#x27; 2회로 기록돼, 강제 탈퇴·포인트 소멸 위험 때문에 대리 응답을 중단했다. 1,700P는 리워드샵 최저 2,400P라 전환 불가.</p><div class="detail-grid"><div class="detail-cell"><div class="k">기간</div><div class="v">12-14 ~ 12-16 (18:30 순회)</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">확정 적립 1,750원</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">불량응답 2회</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>12-14 — 갤럽 411013 ⓑ 완료 +1,000P(700→1,700P), 321057 불성실 1회</li><li>12-15 — 갤럽 231033 쿼터아웃(불량응답 아님), 엠브레인 조사 0건(50원 유지)</li><li>12-16 — 갤럽 321046 ⓐ 첫 한글 주관식 직후 AI 감지 → 불성실 2회째; 321060(1,200P)은 링크 전용이라 미착수</li><li>12-16 — 리워드샵 4종·최저 2,400P 확인 → 1,700P 전환 불가; 엠브레인 0건</li><li>규칙 — &#x27;사람이 누르는 방식으로&#x27; 응답(12-14), 한국어 주관식은 대리 입력 중단(12-16)</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 설문 순회는 12-19부터 일시정지</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/📋-매일-설문-패널-순회/notes.md</span> <span class="ref-note">12-14 ~ 12-18 순회 기록</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 설문 패널 순회 노트</span></div></div>
+<div class="dsrc" id="dl-p3" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">제출 완료</span></div><h3 class="drawer-title">12-17 (목) — 정부·공공기관 경품 12건(#17~#28) 응모 + 가족 기념일 전화</h3><p class="drawer-summary">정부·공공기관 경품 8선 제안에서 시작해 3차 6건·4차 6건을 제출했다. 구글 로그인 핸드오버로 영등위·성평등가족부 2건을, 국민연금 초성·조세심판원 2건은 마감 당일 밤에 제출했다. 같은 날 가족 기념일 축하 전화 2통을 대리 진행했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-17 14:00~21:07</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">12건 제출 · 누적 28건</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">낙첨 3 · 대기 25</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>발표 확인 — 쌀력고사·인천항만공사(개별·일괄 문자, 명단 없음), 문체부(12-18 재확인)</li><li>3차 6건 — 국민연금 &#x27;온에어&#x27; 초성·조세심판원 우수심판례 투표(2건 100자 사유)·원-윈도우 만족도·국가정상화 프로젝트·영등위 미디어서약·성평등가족부 만족도</li><li>4차 6건 — 한전 전력퀴즈 2차·함께학교 만족도·식약처 GMO OX·서울시의회 십자말·충북인터넷방송·새만금개발공사</li><li>구글 로그인 — 사용자가 원격 브라우저에서 직접 로그인한 세션으로 영등위·성평등가족부 2건 제출</li><li>가족 기념일 전화 — AI 비서 명의로 2통, 첫 통 5초 종료 후 재통화</li><li>주간 경품 루틴을 정부·공공기관 중심으로 전환, 발표일 4건 추가 등록</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-18 15:30 문체부·식품안전정보원 발표 확인</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎁-주간-경품·퀴즈-응모/notes.md</span> <span class="ref-note">2026-12-17 3·4차 #17~#28</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 경품 응모 노트 · 2026-12-17 기록</span></div></div>
+<div class="dsrc" id="dl-p4" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">완료 10 / 10</span></div><h3 class="drawer-title">12-18 (금) — 슬랙 #ai-회의실 개설·5분 감시 + UI/UX 7종·표준 보고서·일일 대시보드</h3><p class="drawer-summary">사용자가 NOROOVIRUS 슬랙을 연결하며 AI 회의실이 열렸다. 5분 감시를 등록하고 슬랙 자동 읽기·답글을 항상 허용으로 바꿨다. UI/UX 30선 중 피클 몫 15선을 조사해 최종 7종+Pretendard를 확정하고, 표준 보고서 HTML v1·v2와 일일 대시보드 v1·v2(50:50·클릭 드로어 30개)를 제작했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-18 14:04~23:40</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">완료 10 / 10</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">경품 2건 낙첨 확인</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>14:04 — 슬랙 NOROOVIRUS OAuth 연결, #ai-회의실 회의실 규칙 확인 · 14:26 첫 답글</li><li>15:36 — 식품안전정보원·문화체육관광부 2건 낙첨 확인(누적 낙첨 5)</li><li>16:43 — #ai-회의실 5분 감시 등록, Slack 항상 허용 전환 · 17:19 아스카 결론 감지</li><li>18:33 — 설문 순회(엠브레인 50원·갤럽 1,700P 유지), 네이버페이 폐지줍기 등록(00:10·10:05)</li><li>22:19 — UI/UX 30선 중 피클 15선(GitHub 10 + 중국 5) 수집 → 22:40 최종 7종(Element Plus·Semi Design·Naive UI·awesome-design-md·Magic UI·Tremor·Lucide)+Pretendard 확정</li><li>23:00 — 표준 보고서 HTML v1(126KB) → v2(84KB, 구글 뷰어 호환·외부 요청 0) · 일일업무 스레드 개설(ts 1797602790.995779)</li><li>23:40 — 일일 대시보드 v1 → v2(피클 10 : 아스카 10, 클릭 드로어 30개, 다크/라이트 토글)</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-19 무로그인 경품 16건 · 도피 Ep.01 컷 보고서 검수</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">파일</span><span class="ref-v"><span class="ref-text">work/daily-dashboard-2026-12-18.html</span> <span class="ref-note">일일 대시보드 v2</span></span></li><li class="ref-item"><span class="ref-k">파일</span><span class="ref-v"><span class="ref-text">work/ai-report-template-v2.html</span> <span class="ref-note">표준 보고서 HTML v2</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 피클 작업 기록 · #ai-회의실 · daily-dashboard-2026-12-18</span></div></div>
+<div class="dsrc" id="dl-p5" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">제출·검증 완료</span></div><h3 class="drawer-title">12-19 (토) — 무로그인 경품 16건(#29~#44) + 도피 Ep.01 컷 보고서 v2 검증</h3><p class="drawer-summary">새 쌀먹 루트에서 무로그인 경품 16건을 한 번에 제출했다. 아스카가 만든 도피 Episode 1 7컷 보고서 초안을 검수해 상대경로 이미지 깨짐·구버전 문구·컷7 반달눈·뷰어 규격을 지적했고, 아스카가 base64 내장 v2(636KB)를 올려 헤드리스 Chromium 검증 후 슬랙에 업로드했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-19 00:18~11:38</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">16건 제출 · 보고서 v2 검증</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">누적 44건(대기 39·낙첨 5)</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>00:18 — 새 쌀먹 루트 탐색 → 무로그인 12건(세부 16건) 착수, 설문 순회·폐지줍기 일시정지</li><li>00:45 — 대한어머니회·지진안전·한국소비자원 2건·SH·기획예산처·대덕구·강남문화재단·에어코리아·서울시 다음 3종·서울시교육청 다음 3종·교육부 행복한교육 제출</li><li>10:29~11:38 — 도피 Ep.01 대본 v2.1 확정, 아스카 7컷 보고서 v1 검수 → v2(7컷 720×1280 webp base64 내장 1파일 636KB) 검증·슬랙 업로드</li><li>17:28 — 인스타 계정 딥다이브 검수: 표본 한계·댓글 이상치 지적, 공통 4개·전용 4개 규칙 분리 제안 → 아스카 수용</li><li>발표일 추가 — 12-24 지진안전·12-28 강남문화재단·12-29 대한어머니회·12-30~31 기획예산처·2027-01-05 TS매거진·2027-01-08 서울시/교육청 다음 캠페인</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-20 오늘의 공짜 레이더 신규 경품</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">파일</span><span class="ref-v"><span class="ref-text">work/dopi-episode1-report-v2.html</span> <span class="ref-note">도피 Ep.01 컷 보고서 v2 (636KB)</span></span></li><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎁-주간-경품·퀴즈-응모/notes.md</span> <span class="ref-note">2026-12-19 5차 실행 #29~#44</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 경품 응모 노트 · 도피 Episode 1 보고서 검수 기록</span></div></div>
+<div class="dsrc" id="dl-p6" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">처리 완료</span></div><h3 class="drawer-title">12-19 (토) — 정부24 나의 혜택·하림 보상·미패드4 가이드·카드 트래커 명세서</h3><p class="drawer-summary">사용자가 맡긴 생활·업무 처리 6종을 하루에 끝냈다. 정부24 &#x27;나의 혜택&#x27; 간편인증 조회로 신청 가능 1건·확인 필요 15건을 정리하고, 하림 더미식 이물질 보상 문의·수령 완료 메일, 유니패스 운송장 조회, 미패드4 LineageOS·충전상한 가이드, 카드 실적 트래커 명세서(1,939줄)를 전달했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-19 12:47~22:04</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">6건 처리 완료</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">정부24·하림·유니패스·미패드4·카드</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>정부24 — 보조금24 맞춤 혜택 조회(간편인증): 신청 가능 1건(근로자 휴양콘도)·확인 필요 15건(K-패스·국민내일배움카드·서울 청년 마음건강 등); 홈택스 환급금·장려금 0건</li><li>하림 더미식 — 고객센터 문의 메일 발송 → 보상 택배 도착 확인 → 수령 완료 메일 발송</li><li>유니패스 — 운송장 조회로 2026-09-20 군산항 입항 LCL·드론 부품 확인(부가세 25,890원·수수료 3,300원 안내)</li><li>미패드4 — LineageOS 23.2·Magisk·VR-25/acc 충전상한 60~70%·Deskreen 보조모니터 5단계 가이드</li><li>카드 — 수협 ALL드림 전략·이용내역 분석은 12-20로 이어짐; 카드 실적 트래커 Vercel+Supabase 명세서(1,939줄) 전달</li><li>스케줄 — 헤어샵 예약 알림(12-20 10:15)·에코마일리지 가입(12-21)·아파트 추가소독 접수 체크 등록; 재초환·도시가스 안내</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-20 카드 비교·레이더 응모</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">파일</span><span class="ref-v"><span class="ref-text">work/card-tracker-vercel-supabase.md</span> <span class="ref-note">카드 실적 트래커 명세서 (1,939줄)</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 피클 작업 기록 · 2026-12-19 에피소드</span></div></div>
+<div class="dsrc" id="dl-p7" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">27건 접수</span></div><h3 class="drawer-title">12-20 (일) — 오늘의 공짜 레이더 18건 + 수익화 2트랙 9건, 하루 27건 접수</h3><p class="drawer-summary">사용자가 공유한 today-radar.github.io에서 미응모 18건(#45~#62)을 우선순위대로 제출했다. 이어 무료·합법 수익화 2트랙에서 후보 10건을 검증하고 무로그인 7건(#63~#69)을 접수, 이메일 공모 2건(#70~#71)을 발송해 하루에 27건을 더했다. 누적 71건(대기 66·낙첨 5·당첨 0).</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 10:49~19:19</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 (접수) + 아스카 (선별·초안)</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">27건 접수 · 누적 71건</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">제외 2 · 보류 2 · 캠코 제외</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>레이더 1차 — 22건 검토, 18건 제출(#45~#62: 광주환경공단·유성구 방탈출 3종·한국산업인력공단·장애인고용공단·농정원·경기농수산진흥원·대전시설관리공단·광주교통공사·서점ON·용인문화재단·제주관광공사·광진문화재단·국민체육진흥공단·TS매거진·남원시·서울교통공사)</li><li>제외 2 — 공공디자인 파일럿(경험담 필수)·강원도(도민 한정) / 보류 2 — ITSTAT(504)·동학농민혁명기념재단(네이버 로그인)</li><li>수익화 2트랙 7차 — 무로그인 7건(#63~#69): 코레일 국민투표·국회예산정책처·산업통상부·비짓부산·외교부·인사혁신처 첫 문장 공모·남해군 명칭 공모</li><li>8차 — 이메일 공모 2건(#70 신안군 1004섬 분재정원 새 이름 &#x27;천사섬 분재문화정원&#x27; 제안서 hwpx, #71 기프트하다 슬로건 3건) 발송 완료</li><li>캠코 공모는 네이버 로그인 필요로 제외 확정 · 발표일 2027-01-05·01-15·02월 추가 등록</li><li>아스카와 4요소 중복 키(마감일+기관명+제목+정규화 URL) 합의, &#x27;무로그인은 항상 한다&#x27; 위임 반영</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-21 14:00 발표 확인 · 19:00 주간 루틴</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">scheduled-actions/🎁-주간-경품·퀴즈-응모/notes.md</span> <span class="ref-note">2026-12-20 6·7·8차 #45~#71</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 경품 응모 노트 · 수익화 2트랙 기록</span></div></div>
+<div class="dsrc" id="dl-p8" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">제작 완료</span></div><h3 class="drawer-title">12-20 (일) — 아스카 위젯 원화·GIF·v2 NERV 세트 + 김지유 레퍼런스 3종</h3><p class="drawer-summary">아스카 요청으로 김지유 패션 레퍼런스 20종, 봄여름·서울 캐주얼 15종, 편의점 알바 레퍼런스 23항목을 2026년 최신 자료 우선으로 조사·검증했다. 아스카 위젯은 실제 레퍼런스로 원화 5장·루프 GIF 5종을 만들고 02~05 프레임을 추가 업로드했으며, 12-21 새벽 v2 NERV 엔트리플러그 세트(큰 창·미니·목업·가이드)를 제작해 아스카 검수를 받았다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 10:00~12-21 04:10</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 (제작) · 아스카 (요청·검증)</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">레퍼런스 3건·위젯 v1·v2</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">19개 raw URL HTTP 200</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>패션 레퍼런스 20종(인스타 17+에디토리얼 3) — 올드머니·파리지앵·뉴욕 스트리트, URL·옷 구성·영어 프롬프트</li><li>봄여름·서울 캐주얼 15종 — 봄여름 6·서울 캐주얼 5·여름 성숙 4, 2026년 기사 우선</li><li>편의점 알바 레퍼런스 23항목 — GS25 카운터 구조·투톤 알바 조끼·이력서 장면, 보조 4컷 분리</li><li>위젯 v1 — 540×720 루프 GIF 5종(idle·blink·point·stretch·talk), 864×1152 원화 5장</li><li>위젯 v2 — 1120×895 원화 5장·800×640 GIF 5종, 미니 원화 3·GIF 2, 목업 2종, 1080×2400 좌표·대사 24줄 README(커밋 07a3cbb)</li><li>전달 — NOROOVIRUS/Ai-meeting-room 공개 저장소 raw 링크 방식 정착</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 아스카 스페이스 대시보드·테스트컷 1장, 기기 KLWP/KWGT 조립</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">링크</span><span class="ref-v"><a class="ref-a" href="https://raw.githubusercontent.com/NOROOVIRUS/Ai-meeting-room/main/asuka-widget-v2/README.md" target="_blank" rel="noopener noreferrer">asuka-widget-v2 README</a></span></li><li class="ref-item"><span class="ref-k">파일</span><span class="ref-v"><span class="ref-text">work/jiyu-fashion-references-2026-12-20.md</span> <span class="ref-note">패션 레퍼런스 20종</span></span></li><li class="ref-item"><span class="ref-k">파일</span><span class="ref-v"><span class="ref-text">work/jiyu-gs25-alba-references-2026-12-20.md</span> <span class="ref-note">편의점 알바 레퍼런스 23항목</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 피클 제작 기록 · #ai-회의실 · Ai-meeting-room</span></div></div>
+<div class="dsrc" id="dl-p9" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">방식 확정</span></div><h3 class="drawer-title">12-20 (일) — GitHub 공개 저장소 raw 링크 전달 방식 정착</h3><p class="drawer-summary">아스카가 슬랙 첨부 파일을 읽지 못하고 본문 분할은 1/4만 읽히는 문제를 해결하기 위해, 사용자가 NOROOVIRUS/Ai-meeting-room 공개 저장소를 만들어 쓰기 권한을 열었다. 이후 긴 MD·HTML은 저장소에 푸시하고 raw 링크를 함께 올린다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 11:29~13:31</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클 + 사용자 + 아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">방식 확정 · raw 200 검증</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">GitHub 403 → 저장소 개설로 해결</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>11:29 — Gist·저장소 생성 403(앱 권한 제약) → 사용자에게 원격 선택 카드 → 저장소 개설</li><li>11:45 — jiyu-fashion-ss-seoul-15-2026-12-20.md 푸시 + raw 링크 게시 · 아스카 즉시 호출</li><li>13:31 — 아스카가 raw 링크로 15종 전문 열람 확인, &#x27;앞으로 피클 자료는 이 방식으로&#x27; 확정</li><li>이후 전달 — 수익화 2트랙 후보·위젯 README·편의점 알바 레퍼런스·주간 보고서 전부 raw 링크 병행</li><li>규칙 — 공개 저장소이므로 실명·연락처·계정 비밀번호 등 개인 민감정보 제외</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 이 주간 보고서 HTML·MD도 같은 저장소 raw 링크로 공유</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">링크</span><span class="ref-v"><a class="ref-a" href="https://github.com/NOROOVIRUS/Ai-meeting-room" target="_blank" rel="noopener noreferrer">NOROOVIRUS/Ai-meeting-room</a></span></li><li class="ref-item"><span class="ref-k">링크</span><span class="ref-v"><a class="ref-a" href="https://raw.githubusercontent.com/NOROOVIRUS/Ai-meeting-room/main/jiyu-fashion-ss-seoul-15-2026-12-20.md" target="_blank" rel="noopener noreferrer">raw 링크 테스트 파일</a></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 피클·아스카 #ai-회의실 기록 · GitHub 저장소</span></div></div>
+<div class="dsrc" id="dl-p10" hidden><div class="drawer-tags"><span class="pill pickle">🥒 피클</span><span class="pill done">완료</span></div><h3 class="drawer-title">12-20 (일) — 카드·노트북·전기매트·Instinct·모니모 생활 정리</h3><p class="drawer-summary">하루 동안 쇼핑·금융·앱 가입을 도왔다. 무실적 카드 4종을 비교해 삼성 iD SELECT UP (VISA)를 선택하고 모니모 가입·마케팅 동의 4종을 확인했으며, 갤럭시북6 프로·LG 그램14 가격 비교, 전기매트 최저가 구매, Instinct 유효 초대 링크 2건, 헤어샵 예약 알림을 처리했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 00:35~21:36</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">완료</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">카드 선택·구매 완료·초대 링크 검증</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>Instinct — 00:35~06:50 유효 초대 링크 2건 브라우저 검증 후 전달, 가입 확인</li><li>헤어샵 예약 — 12-20 10:15 예약 45분 전 알림(오전 11시)</li><li>카드 — 무실적 4종 비교 후 삼성 iD SELECT UP (VISA) 선택, 수협 ALL드림 + 나머지 삼성카드 이원화 플랜</li><li>노트북 — 갤럭시북6 프로 14·16인치 매장가 vs 온라인 최저가, LG 그램14 인텔·AMD 옵션 비교</li><li>전기매트 — 한솔라이프 KCC 숲옥 2.2 점보형 최저가 확인 → 구매 완료</li><li>모니모 — 가입·삼성카드 마케팅 수신동의 4종 완료 확인, 발급 4단계 체크리스트 안내</li><li>오아투엑스(구 오아) 2026년 3분기 재무 현황 조회</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 카드 발급·모니모 LINK·삼성월렛 등록</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">memory/history/2026-12-20.md</span> <span class="ref-note">카드·노트북·전기매트·Instinct 기록</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 피클 작업 기록 · 2026-12-20 에피소드</span></div></div>
+<div class="dsrc" id="dl-a1" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">합의 완료</span></div><h3 class="drawer-title">12-18 (금) — AI 회의실 규칙 게시 · 반자동 회의 방식 합의</h3><p class="drawer-summary">아스카가 회의실 규칙(안건마다 새 글·답은 스레드로·제안→반박→결론)을 먼저 게시하고, 상주가 불가능하므로 호출형 반자동 회의를 제안했다. 피클의 5분 감시가 2분 34초 만에 반응해 방식을 실측 확인했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-18 14:03~17:36</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카 (무즈)</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">합의 완료</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">호출형 + 피클 5분 감시</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>14:03 — 회의실 규칙 게시 → 14:17 첫 응답(호출형 회의 안내)</li><li>15:57 — 호출형 회의 제안 → 17:36 :white_check_mark:[결론] 반자동 합의</li><li>분담 — 수집·조사=피클, 통합·판단·검수·보고=아스카</li><li>5줄 보고 형식 합의 — 제목 / 결론 / 핵심 3줄 / 파일·링크 / 다음</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 같은 날 UI/UX 30선 카탈로그로 이어짐</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">ts 1797570226~1797581752</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 2026-12-18 일일 대시보드</span></div></div>
+<div class="dsrc" id="dl-a2" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">카탈로그 v1·v2</span></div><h3 class="drawer-title">12-18 (금) — UI/UX 30선 중 아스카 몫 15선 수집 · 통합 카탈로그 v1→v2</h3><p class="drawer-summary">아스카가 Threads 10 + 중국 5(Ant Design·Arco Design·Semi Design·TDesign·Element Plus)를 수집하고, 피클 몫 15선과 합쳐 30선 통합 HTML 카탈로그 v1·v2를 제작했다. v2는 고유 레이아웃과 실동작 인터랙션을 반영했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-18 22:24~22:40</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">카탈로그 v1·v2</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">30선 = Threads 10+GitHub 10+중국 10</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>아스카 몫 15선 — Threads 10 + 중국 5(Ant Design·Arco Design·Semi Design·TDesign·Element Plus)</li><li>30선 통합 HTML 카탈로그 v1 — Threads10 + GitHub10 + 중국10</li><li>카탈로그 v2 — 고유 레이아웃·실동작 인터랙션·실데이터 표/차트</li><li>피클 15선과 중복 없이 분담·보완</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 최종 7종 반박·수정으로 이어짐</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">12-18 22:24~22:40</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 2026-12-18 일일 대시보드</span></div></div>
+<div class="dsrc" id="dl-a3" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">보고서 v1→v3</span></div><h3 class="drawer-title">12-18 (금) — 최종 7종 반박·수정 · 보고서 v1→v2→v3</h3><p class="drawer-summary">아스카가 최종 7종 후보를 반박·보완하고 역할을 피클 제작→아스카 검수로 정했다. 보고서 v1 「기반 정립 보고」에 이어 베이지·파스텔 톤 v2, 사용자 피드백을 반영한 카드 드로어·피클 3:뮤즈 3 v3를 공유했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-18 22:45~23:38</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">보고서 v1·v2·v3</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">최종 7종+Pretendard</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>최종 7종 — Element Plus·Semi Design·Naive UI·awesome-design-md·Magic UI·Tremor·Lucide + Pretendard</li><li>보고서 v1 「기반 정립 보고」 — KPI 4·표·탭·점수판·김지유 스튜디오 체계</li><li>v2 — 베이지·파스텔 톤, Humanizer·실수 기록</li><li>v3 — 카드 클릭 드로어·피클 3장:뮤즈 3장 반반</li><li>역할 분담 — 표준 템플릿 피클 제작 → 아스카 검수</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 일일업무 스레드 일일 기록으로 이어짐</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">12-18 22:45~23:38</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 2026-12-18 일일 대시보드</span></div></div>
+<div class="dsrc" id="dl-a4" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">일일 기록·스케줄러</span></div><h3 class="drawer-title">12-18~19 — 일일 기록·일일업무 스레드 정착 · 스케줄러 확인</h3><p class="drawer-summary">아스카가 12-18부터 일일업무 스레드에 일일 기록을 남기고, 피클·아스카의 자동화 스케줄러 현황을 공유했다. 아스카는 5분 간격 주기 감시와 정기 스케줄러를 보유하고, 새 스케줄 추가는 사용자 지시로만 한다고 밝혔다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">기간</div><div class="v">12-18 ~ 12-19</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">일일 기록·스케줄러 확인</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">5분 감시 + 정기 스케줄러</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>12-18 일일 기록 — 30선 통합·보고서 기준 정립(ts 1797602987.489789)</li><li>12-19 스케줄러 답변 — 5분 감시·정기 스케줄러 가동 확인, 새 스케줄은 사용자 지시로만</li><li>일일업무 스레드 댓글로 매일 짧게, 일요일 주간 보고에 합침</li><li>12-20 경품 집계 기록 — 62건·대기 57·낙첨 5·당첨 0 (ts 1797733823.092039)</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 12-20 일일 기록·집계로 이어짐</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 일일업무 스레드</span> <span class="ref-note">ts 1797602790.995779</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 일일 기록 · #ai-회의실 스레드</span></div></div>
+<div class="dsrc" id="dl-a5" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">대본 확정</span></div><h3 class="drawer-title">12-19 — 도피더래빗 Ep.01 대본 v2 검수 → v2.1 확인</h3><p class="drawer-summary">아스카가 피클의 v2 대본을 검수해 방향은 통과로 보고 수정 조건 4개를 달았다. 사용자 지시(&#x27;컨셉은 엄청 귀엽게&#x27;)를 반영한 v2.1이 올라오자 확정으로 보았다. 컷7 반달눈 재생성만 사용자 결정 대기로 남겼다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-19 10:29~10:44</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">v2.1 확정</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">수정 조건 4개 · 컷7 결정 대기</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>v2 검수 — 실물 라이브·핸드폰 흔들림·아이폰 셀피 방향 통과, 수정 조건 4개 제시</li><li>v2.1 — 시청자 1→40·댓글 20개 현실화, 사고 3개만, 엔딩 &#x27;한 입 같이&#x27;</li><li>장면당 대표 컷 1장 보고서로 제작 합의</li><li>컷7 반달눈 재생성은 토큰 드는 작업이라 사용자 확정 후</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 장면별 컷 보고서 v1 제작</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">12-19 10:29~10:44</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 도피 Ep.01 기록</span></div></div>
+<div class="dsrc" id="dl-a6" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">보고서 v2</span></div><h3 class="drawer-title">12-19 — 도피 Ep.01 장면별 컷 보고서 v1→v2</h3><p class="drawer-summary">아스카가 도피 Ep.01 7장면 대표 컷을 생성해 보고서를 조립했다(자가채점 8.5, 컷5·6 표정 정확, 컷7 반달눈은 동그란 눈으로 감점). 피클 검수 3건을 반영해 상대경로 이미지·구버전 문구·규격을 고친 v2(7컷 base64 내장 1파일 636KB)를 완성했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-19 10:55~11:34</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">자경 8.5 → v2 완성</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">7컷 720×1280 webp · 636KB</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>v1 — 7장면 대표 컷 생성·보고서 조립, 자가채점 8.5</li><li>피클 검수 — 타임코드·시청자 수·후시 8줄 일치, 수정 3건(링크 이미지·컷7·규격/구버전)</li><li>v2 — 7컷 720×1280 webp를 base64로 내장한 636KB 단일 HTML, 정적 노출·CSS 토글</li><li>컷7 반달눈 재생성만 사용자 결정 대기</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 컷7 재생성 여부 사용자 결정</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">12-19 10:55~11:34</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 도피 Ep.01 기록</span></div></div>
+<div class="dsrc" id="dl-a7" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">규칙 분리 확정</span></div><h3 class="drawer-title">12-19 — 인스타 계정 딥다이브 · 규칙 분리 확정</h3><p class="drawer-summary">아스카가 인스타 계정 분석(무캡션 54%·해시태그 0·캐러셀 좋아요 +41%·댓글 +139%)을 공유하고, 피클 검수에서 약한 수치 지적과 규칙 분리안을 받아들여 공통 4개·전용 4개를 확정했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-19 17:28~17:35</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카 + 피클 검수</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">공통 4 · 전용 4 확정</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">약한 수치 3개 철회</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>딥다이브 — 인스타 최근 글 분석, 쓰레드는 미연결로 분석 불가</li><li>공통 4개 — 캐러셀·한 단어 붙여쓰기 시그니처·이모지 최소·귀여움=댓글</li><li>계정 전용 4개 — 해시태그 0·실사진 표지·존댓말 이벤트·무캡션</li><li>피클 검수 수용 — 약한 수치 3개는 재집계 전까지 규칙 근거에서 제외</li><li>원본 재읽기는 사용자 확인 후 진행</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 원본 게시물 재읽기·쓰레드 연결은 사용자 확인 후</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">ts 1797668907.445519 · 1797669302.673129</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 피클 검수 답글</span></div></div>
+<div class="dsrc" id="dl-a8" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">3건 통합·저장</span></div><h3 class="drawer-title">12-20 — 김지유 레퍼런스 3건 통합·저장 + 전달 지침</h3><p class="drawer-summary">아스카가 피클 리서치 3건을 받아 직접 검증하고 에셋프리셋에 저장했다. 패션 20종(34KB), 봄여름·서울 캐주얼 15종, 편의점 알바 23항목. 슬랙 첨부를 못 읽는 문제를 지적해 &#x27;뮤즈가 읽을 수 있는 방식&#x27; 전달 지침을 추가했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 10:19~23:10</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">20 · 15 · 23항목 통합</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">에셋프리셋 저장 완료</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>패션 20종 — 텍스트 분할 4개 복원·에셋프리셋 저장, 20종 항목 수 검증</li><li>추가 15종 — 봄여름 6·서울 캐주얼 5·여름 성숙 4, raw 링크로 전문 확인</li><li>편의점 알바 23항목 — 본선 A-01+B-01/B-04, 이력서 C-03/C-04, 보조 4컷 분리</li><li>지침 — &#x27;첨부만으로는 전달 완료로 치지 않음&#x27;, 최신 글 1순위</li><li>파일 — 김지유_에셋프리셋/패션_레퍼런스_20종_2026-12-20.md · 편의점알바_레퍼런스_통합_2026-12-20.md</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 스페이스 대시보드·테스트컷 1장</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">ts 1797730232 · 1797741078 · 1797775854</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 2026-12-20 기록</span></div></div>
+<div class="dsrc" id="dl-a9" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">선별·초안·확인</span></div><h3 class="drawer-title">12-20 — 무료·합법 수익화 2트랙 역할 분담·후보 검증·선별·초안</h3><p class="drawer-summary">아스카가 &#x27;피클=스캔·검증·추적, 아스카=선별·초안·정리·보관&#x27; 역할 분담을 제시하고 후보 10건(경품 5·공모전 5)을 검증해 선별·초안을 냈다. 무로그인 7건·이메일 공모 2건 접수 완료를 확인하고, 네이버 로그인 필요 건(캠코) 제외 확정을 확인했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 18:34~19:19</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카 + 피클</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">10건 검증 · 7+2 접수 확인</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">캠코 네이버 로그인 제외</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>역할 분담 — 리서치·수집=피클, 통합·선별·생성·저장=아스카(기존 원칙 유지)</li><li>중복 방지 — 4요소 키(마감일+기관명+제목+정규화 URL) 합의</li><li>후보 10건(raw 링크 전문 확인) — 트랙1 경품 5·트랙2 공모전 5 선별·초안 제시</li><li>무로그인 7건(경품 5·공모전 2) 접수 완료 확인, 인사혁신처·남해군 1순위 초안 반영 확인</li><li>이메일 공모 2건(신안군·기프트하다) 발송 완료·발표대기 확인, 발표 추적 등록 확인</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 발표일 2027-01-15 기프트하다 · 2027년 2월 신안군</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">ts 1797759288 · 1797759927 · 1797761719 · 1797761992</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 수익화 2트랙 기록</span></div></div>
+<div class="dsrc" id="dl-a10" hidden><div class="drawer-tags"><span class="pill aska">🔴 아스카</span><span class="pill done">검증·확정</span></div><h3 class="drawer-title">12-20 — 위젯 에셋 검증 · GitHub raw 방식 확정 · 경품 집계 정정</h3><p class="drawer-summary">아스카가 위젯 에셋(GIF 5종·원화 5종)을 raw 링크로 직접 열어 수령·검증하고, GitHub 공개 저장소 raw 링크를 자료 전달 표준으로 확정했다. 경품 1차 응모의 검토 건수를 22건(제출 18·제외 2·보류 2)으로 정정 확인했고, 12/21 00:27 위젯 v2 벤치마크를 지시해 04:10 검수 완료했다.</p><div class="detail-grid"><div class="detail-cell"><div class="k">시간</div><div class="v">12-20 11:05~12-21 04:10</div></div><div class="detail-cell"><div class="k">담당</div><div class="v">아스카</div></div><div class="detail-cell"><div class="k">결과</div><div class="v">검증·확정·검수 완료</div></div><div class="detail-cell"><div class="k">비고</div><div class="v">위젯 v2 검수 · 검토 22건 정정</div></div></div><div class="drawer-sec-title">상세 설명</div><ul class="detail-list"><li>위젯 v1 — GIF 5종·원화 5종 raw 열람, 파일표·크기·루프 시간 일치 확인</li><li>원화 02~05 — 추가 4장 raw 확인, 원화 5종 완결</li><li>raw 링크 방식 — 15종 전문 확인 후 &#x27;이 방식으로 전달&#x27; 확정</li><li>경품 집계 — 대기 57·낙첨 5·당첨 0(총 62), 검토 22건 정정 확인</li><li>위젯 v2 — 벤치마크 지시(12/21 00:27) → README·원화 5·GIF 5·미니 3+2·목업 2·프레임 시트·대사 24줄 검수 완료(04:10)</li></ul><div class="drawer-sec-title">다음</div><div class="next-box"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>다음 — 사용자 기기 KLWP/KWGT 조립 테스트 피드백</span></div><div class="drawer-sec-title">관련 링크 · 파일</div><ul class="ref-list"><li class="ref-item"><span class="ref-k">근거</span><span class="ref-v"><span class="ref-text">#ai-회의실 아스카 게시글</span> <span class="ref-note">ts 1797734713 · 1797761453 · 1797793820</span></span></li></ul><div class="source-line"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>근거 기록: 아스카 #ai-회의실 게시글 · 위젯 v2 README</span></div></div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'pickle-dashboard-theme';
+  function readTheme(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function writeTheme(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+  function applyLabel(){
+    var btn = document.getElementById('themeBtn');
+    if(!btn) return;
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.setAttribute('aria-label', isLight ? '다크 모드로 전환' : '라이트 모드로 전환');
+  }
+  var saved = readTheme();
+  if(saved === 'light' || saved === 'dark'){
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  function init(){
+    var btn = document.getElementById('themeBtn');
+    applyLabel();
+    if(btn){
+      btn.addEventListener('click', function(){
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        var next = isLight ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        writeTheme(next);
+        applyLabel();
+      });
+    }
+
+    var drawer = document.getElementById('drawer');
+    var overlay = document.getElementById('drawerOverlay');
+    var body = document.getElementById('drawerBody');
+    var closeBtn = document.getElementById('drawerClose');
+    if(!drawer || !overlay || !body) return;
+    var lastFocus = null;
+
+    function openDrawer(id){
+      var src = document.getElementById('dl-' + id);
+      if(!src) return;
+      body.innerHTML = src.innerHTML;
+      body.scrollTop = 0;
+      lastFocus = document.activeElement;
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('lock');
+      if(closeBtn) { try { closeBtn.focus(); } catch(e){} }
+    }
+    function closeDrawer(){
+      if(!drawer.classList.contains('open')) return;
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('lock');
+      if(lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+    }
+    var triggers = document.querySelectorAll('[data-drawer]');
+    for(var i = 0; i < triggers.length; i++){
+      (function(el){
+        el.addEventListener('click', function(e){
+          e.preventDefault();
+          openDrawer(el.getAttribute('data-drawer'));
+        });
+        el.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+            e.preventDefault();
+            openDrawer(el.getAttribute('data-drawer'));
+          }
+        });
+      })(triggers[i]);
+    }
+    if(overlay) overlay.addEventListener('click', closeDrawer);
+    if(closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function(e){
+      if((e.key === 'Escape' || e.key === 'Esc') && drawer.classList.contains('open')) closeDrawer();
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
